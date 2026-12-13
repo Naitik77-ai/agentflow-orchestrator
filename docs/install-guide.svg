@@ -1,42 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310" role="img" aria-label="3-Step Installation Guide for AgentFlow Orchestrator">
-  <rect width="880" height="310" rx="16" fill="#090d16"/>
-  <text x="32" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">Quick Visual Setup — 3 Easy Steps</text>
-  <text x="32" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Works on Windows, macOS, and Linux • Zero external dependencies required</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="250" viewBox="0 0 880 250" role="img" aria-label="AgentFlow Orchestrator Pipeline Setup">
+  <rect width="880" height="250" rx="14" fill="#070a14"/>
+  <text x="28" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">AgentFlow Setup Flow (Node.js 18+)</text>
 
-  <!-- Step 1 -->
-  <rect x="28" y="80" width="262" height="202" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
-  <circle cx="56" cy="108" r="14" fill="#6366f1"/>
-  <text x="56" y="113" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1</text>
-  <text x="80" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Download Project</text>
-  <rect x="44" y="132" width="230" height="32" rx="8" fill="#16a34a"/>
-  <text x="159" y="153" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">&lt;&gt; Code  →  Download ZIP</text>
-  <text x="44" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Unzip the folder, OR clone via Git:</text>
-  <rect x="44" y="198" width="230" height="66" rx="8" fill="#070a12" stroke="#1f2937"/>
-  <text x="54" y="218" font-family="Consolas, monospace" font-size="11" fill="#34d399">git clone https://github.com/</text>
-  <text x="54" y="234" font-family="Consolas, monospace" font-size="11" fill="#34d399">Naitik77-ai/agentflow-orchestrator.git</text>
-  <text x="54" y="250" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">cd agentflow-orchestrator</text>
+  <!-- Node 1 -->
+  <rect x="28" y="64" width="246" height="158" rx="12" fill="#111827" stroke="#6366f1"/>
+  <text x="46" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#818cf8">STEP 1 • FETCH</text>
+  <text x="46" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Download ZIP or Clone</text>
+  <rect x="46" y="128" width="210" height="28" rx="6" fill="#16a34a"/>
+  <text x="151" y="146" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">&lt;&gt; Code → Download ZIP</text>
+  <text x="46" y="178" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">git clone https://github.com/</text>
+  <text x="46" y="195" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">Naitik77-ai/agentflow-orchestrator</text>
 
-  <!-- Step 2 -->
-  <rect x="309" y="80" width="262" height="202" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
-  <circle cx="337" cy="108" r="14" fill="#6366f1"/>
-  <text x="337" y="113" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2</text>
-  <text x="361" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Start in Terminal</text>
-  <text x="325" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Requires Node.js 18+ (no pip/npm install):</text>
-  <rect x="325" y="158" width="230" height="72" rx="8" fill="#070a12" stroke="#1f2937"/>
-  <text x="335" y="180" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">$ node src/cli.mjs serve</text>
-  <text x="335" y="198" font-family="Consolas, monospace" font-size="11" fill="#38bdf8"> </text>
-  <text x="335" y="218" font-family="Consolas, monospace" font-size="11" fill="#34d399">Running on 127.0.0.1:8050</text>
-  <text x="325" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Run tests: npm test</text>
+  <!-- Arrow 1->2 -->
+  <line x1="274" y1="143" x2="314" y2="143" stroke="#818cf8" stroke-width="3"/>
+  <polygon points="314,137 326,143 314,149" fill="#818cf8"/>
 
-  <!-- Step 3 -->
-  <rect x="590" y="80" width="262" height="202" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
-  <circle cx="618" cy="108" r="14" fill="#6366f1"/>
-  <text x="618" y="113" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3</text>
-  <text x="642" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Open in Browser</text>
-  <text x="606" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Visit this URL in Chrome / Brave / Edge:</text>
-  <rect x="606" y="158" width="230" height="40" rx="8" fill="#070a12" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="721" y="183" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#f8fafc">http://127.0.0.1:8050</text>
-  <rect x="606" y="212" width="230" height="52" rx="8" fill="#0f172a" stroke="#1e293b"/>
-  <text x="620" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#34d399">● Live &amp; Ready Locally</text>
-  <text x="620" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Your data stays 100% on your PC</text>
+  <!-- Node 2 -->
+  <rect x="328" y="64" width="234" height="158" rx="12" fill="#111827" stroke="#a855f7"/>
+  <text x="346" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#c084fc">STEP 2 • LAUNCH</text>
+  <text x="346" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Run Server or CLI</text>
+  <rect x="346" y="130" width="198" height="58" rx="6" fill="#070a12"/>
+  <text x="356" y="152" font-family="Consolas, monospace" font-size="12" fill="#34d399">node src/cli.mjs serve</text>
+  <text x="356" y="172" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8">npm test</text>
+  <text x="346" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Zero npm packages required</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="562" y1="143" x2="602" y2="143" stroke="#34d399" stroke-width="3"/>
+  <polygon points="602,137 614,143 602,149" fill="#34d399"/>
+
+  <!-- Node 3 -->
+  <rect x="616" y="64" width="236" height="158" rx="12" fill="#0d261a" stroke="#34d399"/>
+  <text x="634" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#34d399">STEP 3 • MONITOR</text>
+  <text x="634" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Visual DAG Trace UI</text>
+  <rect x="634" y="132" width="200" height="34" rx="6" fill="#070a12" stroke="#34d399"/>
+  <text x="734" y="154" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#f8fafc">http://127.0.0.1:8050</text>
+  <text x="634" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#a7f3d0">Enter any goal → watch waves run</text>
+  <text x="634" y="209" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6ee7b7">Optional: GEMINI_API_KEY in .env</text>
 </svg>
