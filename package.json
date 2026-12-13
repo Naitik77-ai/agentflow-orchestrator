@@ -1,0 +1,11 @@
+{
+  "name": "agentflow-orchestrator",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Multi-agent DAG workflow orchestrator with parallel fan-out, retries, and visual monitor",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node src/cli.mjs serve"
+  },
+  "license": "MIT"
+}

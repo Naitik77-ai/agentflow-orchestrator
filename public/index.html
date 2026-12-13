@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentFlow Orchestrator — Multi-Agent DAG</title>
+  <style>
+    :root { color-scheme: dark; --bg: #070a13; --card: #111827; --border: rgba(255,255,255,0.1); --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #312e81, var(--bg) 55%); color: var(--text); min-height: 100vh; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 26px 18px; display: grid; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input { flex: 1; min-width: 240px; background: #080c16; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: inherit; }
+    button { background: #6366f1; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+    .node { margin-top: 10px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 3px solid #34d399; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 style="margin:0 0 4px;">AgentFlow Orchestrator</h1>
+      <p style="margin:0;color:var(--muted);">Multi-agent DAG runner with parallel waves, retries, and execution trace.</p>
+    </div>
+    <div class="card row">
+      <input id="goal" value="Launch an AI-powered developer analytics SaaS" />
+      <button id="runBtn">Run Workflow</button>
+    </div>
+    <div class="card" id="traceCard" style="display:none;">
+      <div id="meta" style="color:#a5b4fc;font-weight:600;"></div>
+      <div id="trace"></div>
+    </div>
+  </div>
+  <script>
+    async function runWorkflow() {
+      const goal = document.getElementById('goal').value.trim();
+      if (!goal) return;
+      const r = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ goal })
+      });
+      const d = await r.json();
+      document.getElementById('traceCard').style.display = 'block';
+      document.getElementById('meta').textContent = `Completed in ${d.waves} waves (${d.totalDurationMs} ms)`;
+
+      const traceEl = document.getElementById('trace');
+      traceEl.replaceChildren();
+      for (const s of d.trace) {
+        const node = document.createElement('div');
+        node.className = 'node';
+        const head = document.createElement('strong');
+        head.textContent = `Wave ${s.wave + 1} · ${s.id} (${s.role})`;
+        const meta = document.createElement('span');
+        meta.style.cssText = 'color:#94a3b8;font-size:12px;margin-left:8px;';
+        meta.textContent = `${s.durationMs}ms · ${s.output.mode}`;
+        const body = document.createElement('div');
+        body.style.cssText = 'margin-top:4px;font-size:14px;';
+        body.textContent = s.output.summary;
+        node.appendChild(head);
+        node.appendChild(meta);
+        node.appendChild(body);
+        traceEl.appendChild(node);
+      }
+    }
+    document.getElementById('runBtn').onclick = runWorkflow;
+    document.getElementById('goal').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runWorkflow();
+    });
+  </script>
+</body>
+</html>

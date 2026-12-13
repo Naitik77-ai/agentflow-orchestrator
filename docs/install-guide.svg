@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310" role="img" aria-label="3-Step Installation Guide for AgentFlow Orchestrator">
+  <rect width="880" height="310" rx="16" fill="#090d16"/>
+  <text x="32" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">Quick Visual Setup — 3 Easy Steps</text>
+  <text x="32" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Works on Windows, macOS, and Linux • Zero external dependencies required</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="80" width="262" height="202" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="56" cy="108" r="14" fill="#6366f1"/>
+  <text x="56" y="113" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="80" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Download Project</text>
+  <rect x="44" y="132" width="230" height="32" rx="8" fill="#16a34a"/>
+  <text x="159" y="153" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">&lt;&gt; Code  →  Download ZIP</text>
+  <text x="44" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Unzip the folder, OR clone via Git:</text>
+  <rect x="44" y="198" width="230" height="66" rx="8" fill="#070a12" stroke="#1f2937"/>
+  <text x="54" y="218" font-family="Consolas, monospace" font-size="11" fill="#34d399">git clone https://github.com/</text>
+  <text x="54" y="234" font-family="Consolas, monospace" font-size="11" fill="#34d399">Naitik77-ai/agentflow-orchestrator.git</text>
+  <text x="54" y="250" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">cd agentflow-orchestrator</text>
+
+  <!-- Step 2 -->
+  <rect x="309" y="80" width="262" height="202" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="337" cy="108" r="14" fill="#6366f1"/>
+  <text x="337" y="113" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="361" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Start in Terminal</text>
+  <text x="325" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Requires Node.js 18+ (no pip/npm install):</text>
+  <rect x="325" y="158" width="230" height="72" rx="8" fill="#070a12" stroke="#1f2937"/>
+  <text x="335" y="180" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">$ node src/cli.mjs serve</text>
+  <text x="335" y="198" font-family="Consolas, monospace" font-size="11" fill="#38bdf8"> </text>
+  <text x="335" y="218" font-family="Consolas, monospace" font-size="11" fill="#34d399">Running on 127.0.0.1:8050</text>
+  <text x="325" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Run tests: npm test</text>
+
+  <!-- Step 3 -->
+  <rect x="590" y="80" width="262" height="202" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="618" cy="108" r="14" fill="#6366f1"/>
+  <text x="618" y="113" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="642" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Open in Browser</text>
+  <text x="606" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Visit this URL in Chrome / Brave / Edge:</text>
+  <rect x="606" y="158" width="230" height="40" rx="8" fill="#070a12" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="721" y="183" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#f8fafc">http://127.0.0.1:8050</text>
+  <rect x="606" y="212" width="230" height="52" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="620" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#34d399">● Live &amp; Ready Locally</text>
+  <text x="620" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Your data stays 100% on your PC</text>
+</svg>
