@@ -3,70 +3,382 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgentFlow Orchestrator — Multi-Agent DAG</title>
+  <title>AgentFlow Orchestrator — Multi-Agent DAG Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: dark; --bg: #070a13; --card: #111827; --border: rgba(255,255,255,0.1); --text: #f8fafc; --muted: #94a3b8; }
+    :root {
+      --bg: #0d0d0c;
+      --surface: #151513;
+      --elevated: #1c1b18;
+      --ivory: #faf9f5;
+      --muted: #b6b2a6;
+      --clay: #d97757;
+      --clay-soft: #eb9d82;
+      --ok: #34d399;
+      --border: rgba(250, 249, 245, 0.12);
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #312e81, var(--bg) 55%); color: var(--text); min-height: 100vh; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 26px 18px; display: grid; gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    input { flex: 1; min-width: 240px; background: #080c16; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: inherit; }
-    button { background: #6366f1; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
-    .node { margin-top: 10px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 3px solid #34d399; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--clay); color: #141413; padding: 10px 14px;
+      border-radius: 8px; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+    :focus-visible { outline: 2px solid var(--clay-soft); outline-offset: 3px; }
+    .container { width: min(100% - 32px, 1140px); margin-inline: auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(13, 13, 12, 0.84); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 64px; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 4px;
+      background: linear-gradient(135deg, var(--clay), var(--clay-soft));
+      transform: rotate(12deg);
+    }
+    .pill {
+      font-family: var(--font-mono); font-size: 0.74rem;
+      color: var(--clay-soft); border: 1px solid rgba(217, 119, 87, 0.35);
+      padding: 4px 10px; border-radius: 999px;
+    }
+
+    .hero {
+      position: relative; padding: 56px 0 64px; overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    #dag-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .hero-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 76% 35%, rgba(217, 119, 87, 0.14), transparent 48%),
+        linear-gradient(180deg, rgba(13, 13, 12, 0.25), rgba(13, 13, 12, 0.94));
+    }
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+    }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--clay-soft);
+      text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px;
+    }
+    h1 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(2.4rem, 4.8vw, 4rem); line-height: 1.05;
+      letter-spacing: -0.02em; margin: 0 0 14px;
+    }
+    h1 em { font-style: italic; color: var(--clay-soft); }
+    .subtitle { color: var(--muted); max-width: 56ch; margin: 0 0 24px; }
+
+    .console-card {
+      background: rgba(21, 21, 19, 0.88); backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    label {
+      display: block; font-family: var(--font-mono); font-size: 0.74rem;
+      color: var(--clay-soft); margin-bottom: 8px;
+    }
+    .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input[type="text"] {
+      flex: 1; min-width: 220px; min-height: 44px;
+      background: #0d0d0c; color: var(--ivory);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font: inherit;
+    }
+    .btn-primary {
+      min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 0;
+      background: var(--clay); color: #141413; font-family: inherit;
+      font-weight: 600; cursor: pointer;
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+    .btn-primary:hover { transform: translateY(-1px); background: var(--clay-soft); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      min-height: 36px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(250, 249, 245, 0.06); border: 1px solid var(--border);
+      color: var(--muted); font-family: inherit; font-size: 0.82rem; cursor: pointer;
+    }
+    .chip:hover { color: var(--ivory); border-color: rgba(217, 119, 87, 0.5); }
+
+    .metrics-box {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .metrics-box dt { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+    .metrics-box dd { margin: 2px 0 0; font-weight: 600; font-size: 0.96rem; }
+
+    main section { padding: 48px 0; }
+    .trace-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+    }
+    .trace-grid { display: grid; gap: 14px; }
+    .node-card {
+      background: linear-gradient(160deg, var(--elevated), var(--surface));
+      border: 1px solid var(--border); border-left: 3px solid var(--ok);
+      border-radius: 16px; padding: 18px 20px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .node-card:hover { transform: translateY(-2px); border-color: rgba(217, 119, 87, 0.45); }
+    .node-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    }
+    .node-title { font-weight: 600; font-size: 1rem; }
+    .node-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--clay-soft); }
+    .node-body { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .ivory-band {
+      background: var(--ivory); color: #141413; padding: 52px 0;
+    }
+    .ivory-band h2 {
+      font-family: var(--font-serif); font-weight: 400; font-size: 2.2rem; margin: 0 0 12px;
+    }
+    .ivory-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+      margin-top: 20px;
+    }
+    .dag-stage {
+      background: #ffffff; border: 1px solid rgba(20, 20, 19, 0.14);
+      border-radius: 14px; padding: 16px;
+    }
+    .dag-stage span { font-family: var(--font-mono); font-size: 0.74rem; color: #a84e30; }
+    .dag-stage h3 { margin: 6px 0 4px; font-size: 1rem; }
+    .dag-stage p { margin: 0; font-size: 0.88rem; color: #4a4842; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1 style="margin:0 0 4px;">AgentFlow Orchestrator</h1>
-      <p style="margin:0;color:var(--muted);">Multi-agent DAG runner with parallel waves, retries, and execution trace.</p>
-    </div>
-    <div class="card row">
-      <input id="goal" value="Launch an AI-powered developer analytics SaaS" />
-      <button id="runBtn">Run Workflow</button>
-    </div>
-    <div class="card" id="traceCard" style="display:none;">
-      <div id="meta" style="color:#a5b4fc;font-weight:600;"></div>
-      <div id="trace"></div>
-    </div>
-  </div>
-  <script>
-    async function runWorkflow() {
-      const goal = document.getElementById('goal').value.trim();
-      if (!goal) return;
-      const r = await fetch('/api/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ goal })
-      });
-      const d = await r.json();
-      document.getElementById('traceCard').style.display = 'block';
-      document.getElementById('meta').textContent = `Completed in ${d.waves} waves (${d.totalDurationMs} ms)`;
+  <a class="skip-link" href="#main-content">Skip to workflow trace</a>
 
-      const traceEl = document.getElementById('trace');
-      traceEl.replaceChildren();
-      for (const s of d.trace) {
-        const node = document.createElement('div');
-        node.className = 'node';
-        const head = document.createElement('strong');
-        head.textContent = `Wave ${s.wave + 1} · ${s.id} (${s.role})`;
-        const meta = document.createElement('span');
-        meta.style.cssText = 'color:#94a3b8;font-size:12px;margin-left:8px;';
-        meta.textContent = `${s.durationMs}ms · ${s.output.mode}`;
-        const body = document.createElement('div');
-        body.style.cssText = 'margin-top:4px;font-size:14px;';
-        body.textContent = s.output.summary;
-        node.appendChild(head);
-        node.appendChild(meta);
-        node.appendChild(body);
-        traceEl.appendChild(node);
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AgentFlow Orchestrator</span>
+      </div>
+      <span class="pill" id="sceneStatus">3D DAG Topology</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="dag-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">Multi-Agent DAG Scheduler</p>
+          <h1 id="hero-title">Orchestrate AI agents in parallel <em>waves</em> with deterministic retries.</h1>
+          <p class="subtitle">
+            Submit any engineering or product goal. AgentFlow resolves dependencies into a Directed
+            Acyclic Graph, executes parallel waves, and records complete execution traces.
+          </p>
+        </div>
+
+        <div class="console-card">
+          <label for="goal">WORKFLOW GOAL</label>
+          <div class="input-row">
+            <input id="goal" type="text" value="Launch an AI-powered developer analytics SaaS" />
+            <button id="runBtn" class="btn-primary" type="button">Run Workflow</button>
+          </div>
+          <div class="presets" aria-label="Sample workflow goals">
+            <button type="button" class="chip" data-goal="Launch an AI-powered developer analytics SaaS">Analytics SaaS</button>
+            <button type="button" class="chip" data-goal="Audit API security and add zero-downtime CI gates">Security &amp; CI</button>
+            <button type="button" class="chip" data-goal="Design a WCAG 2.2 accessible customer onboarding flow">Accessible Onboarding</button>
+          </div>
+          <dl class="metrics-box">
+            <div><dt>Waves</dt><dd id="statWaves">Ready</dd></div>
+            <div><dt>Nodes</dt><dd id="statNodes">5 Stages</dd></div>
+            <div><dt>Duration</dt><dd id="statDuration">—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="trace-heading">
+      <div class="trace-header">
+        <div>
+          <p class="kicker">Execution Trace</p>
+          <h2 id="trace-heading" style="margin:0;font-family:var(--font-serif);font-weight:400;font-size:2rem;">
+            Live Wave Telemetry
+          </h2>
+        </div>
+        <div id="meta" class="pill">Awaiting run</div>
+      </div>
+      <div class="trace-grid" id="trace" aria-live="polite"></div>
+    </section>
+
+    <section class="ivory-band" aria-labelledby="arch-heading">
+      <div class="container">
+        <p class="kicker" style="color:#a84e30;">Topology Overview</p>
+        <h2 id="arch-heading">Default 5-Node Execution Graph</h2>
+        <div class="ivory-grid">
+          <div class="dag-stage"><span>WAVE 1</span><h3>Researcher</h3><p>Maps constraints, audience, and risks.</p></div>
+          <div class="dag-stage"><span>WAVE 1</span><h3>Analyst</h3><p>Defines positioning and target KPIs.</p></div>
+          <div class="dag-stage"><span>WAVE 2</span><h3>Planner</h3><p>Merges Wave 1 outputs into a roadmap.</p></div>
+          <div class="dag-stage"><span>WAVE 3</span><h3>Critic</h3><p>Stress-tests failure modes and bottlenecks.</p></div>
+          <div class="dag-stage"><span>WAVE 4</span><h3>Synthesizer</h3><p>Produces final validated action brief.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    async function initDagScene() {
+      const canvas = document.getElementById('dag-canvas');
+      const statusEl = document.getElementById('sceneStatus');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        const THREE = await import(THREE_CDN);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+        camera.position.set(0, 0, 6);
+
+        const group = new THREE.Group();
+        group.position.set(1.6, 0, 0);
+        scene.add(group);
+
+        const nodeGeo = new THREE.OctahedronGeometry(0.24, 1);
+        const nodeMat = new THREE.MeshBasicMaterial({ color: 0xd97757, wireframe: true });
+        const coords = [[-1.2, 0.9, 0], [-1.2, -0.9, 0], [0, 0, 0.4], [1.1, 0.65, -0.2], [2.1, 0, 0]];
+        const nodes = coords.map(([x, y, z]) => {
+          const m = new THREE.Mesh(nodeGeo, nodeMat);
+          m.position.set(x, y, z);
+          group.add(m);
+          return m;
+        });
+
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(1.9, 0.014, 12, 80),
+          new THREE.MeshBasicMaterial({ color: 0xfaf9f5, transparent: true, opacity: 0.2 })
+        );
+        ring.rotation.set(1.0, 0.3, 0);
+        group.add(ring);
+
+        const resize = () => {
+          const w = canvas.clientWidth || window.innerWidth;
+          const h = canvas.clientHeight || 420;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        if (statusEl) statusEl.textContent = reduced ? 'Reduced Motion' : '60fps 3D DAG';
+
+        const tick = () => {
+          if (!reduced) {
+            group.rotation.y += 0.002;
+            ring.rotation.z += 0.0015;
+            nodes.forEach((n, idx) => { n.rotation.y += 0.01 + idx * 0.002; });
+          }
+          renderer.render(scene, camera);
+          if (!reduced) requestAnimationFrame(tick);
+        };
+        tick();
+      } catch {
+        if (statusEl) statusEl.textContent = 'DAG Ready';
       }
     }
-    document.getElementById('runBtn').onclick = runWorkflow;
+
+    async function runWorkflow() {
+      const goalInput = document.getElementById('goal');
+      const runBtn = document.getElementById('runBtn');
+      const goal = goalInput.value.trim();
+      if (!goal) return;
+
+      runBtn.disabled = true;
+      runBtn.textContent = 'Running...';
+      try {
+        const r = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ goal })
+        });
+        const d = await r.json();
+        document.getElementById('meta').textContent = `Completed · ${d.waves} waves (${d.totalDurationMs} ms)`;
+        document.getElementById('statWaves').textContent = `${d.waves} Waves`;
+        document.getElementById('statNodes').textContent = `${d.trace.length} Nodes`;
+        document.getElementById('statDuration').textContent = `${d.totalDurationMs} ms`;
+
+        const traceEl = document.getElementById('trace');
+        traceEl.replaceChildren();
+        for (const s of d.trace) {
+          const card = document.createElement('article');
+          card.className = 'node-card';
+
+          const top = document.createElement('div');
+          top.className = 'node-top';
+          const title = document.createElement('span');
+          title.className = 'node-title';
+          title.textContent = `Wave ${s.wave + 1} · ${s.id} (${s.role})`;
+          const meta = document.createElement('span');
+          meta.className = 'node-meta';
+          meta.textContent = `${s.durationMs}ms · ${s.output.mode}`;
+          top.append(title, meta);
+
+          const body = document.createElement('p');
+          body.className = 'node-body';
+          body.textContent = s.output.summary;
+
+          card.append(top, body);
+          traceEl.appendChild(card);
+        }
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = 'Run Workflow';
+      }
+    }
+
+    document.getElementById('runBtn').addEventListener('click', runWorkflow);
     document.getElementById('goal').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') runWorkflow();
     });
+    document.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('goal').value = btn.getAttribute('data-goal') || '';
+        runWorkflow();
+      });
+    });
+
+    initDagScene();
+    runWorkflow();
   </script>
 </body>
 </html>
